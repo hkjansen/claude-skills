@@ -1,0 +1,174 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        @font-face { font-family: "Anton"; src: url("assets/fonts/anton-400.woff2") format("woff2"); font-weight: 400; }
+        #c07-root { position: absolute; inset: 0; overflow: hidden; }
+        /* A: the price of a season */
+        #c07-kick { left: 140px; top: 140px; }
+        #c07-head { left: 140px; top: 196px; width: 800px; font-size: 80px; }
+        .c07-bar { bottom: 300px; width: 230px; transform-origin: 50% 100%; background-color: #f0c3cb; background-image: url("assets/img/notes.png"); background-size: 230px auto; background-repeat: repeat-y; background-position: 50% 100%; box-shadow: 10px 0 0 rgba(21, 19, 15, 0.18); }
+        #c07-b1 { left: 1000px; height: 40px; }
+        #c07-b2 { left: 1290px; height: 225px; }
+        #c07-b3 { left: 1580px; height: 900px; clip-path: polygon(0 3%, 12% 0, 25% 4%, 38% 0, 50% 3%, 63% 0, 76% 4%, 88% 0, 100% 3%, 100% 100%, 0 100%); }
+        .c07-val { font-family: var(--num); font-size: 84px; color: var(--color-money); white-space: nowrap; text-align: center; width: 230px; }
+        #c07-v1 { left: 1000px; top: 640px; }
+        #c07-v2 { left: 1290px; top: 455px; }
+        #c07-v3 { left: 1560px; top: 140px; width: 270px; padding: 8px 0 12px; background: var(--color-money); color: #fff; }
+        #c07-v3s { left: 1560px; top: 250px; width: 270px; text-align: center; font-family: var(--label); font-weight: 700; font-size: 30px; color: #fff; background: var(--color-ink); padding: 4px 0; white-space: nowrap; }
+        .c07-x { bottom: 205px; width: 230px; text-align: center; font-family: var(--label); font-weight: 700; font-size: 32px; letter-spacing: 0.04em; white-space: nowrap; }
+        .c07-x small { display: block; font-weight: 500; font-size: 28px; color: var(--grey); letter-spacing: 0; }
+        #c07-axis { left: 960px; bottom: 296px; width: 900px; height: 6px; background: var(--color-ink); }
+        #c07-ring { left: 985px; top: 610px; width: 260px; height: 200px; border: 8px solid var(--color-red); border-radius: 50%; }
+        #c07-deal { left: 140px; top: 400px; }
+        #c07-x152 { left: 140px; top: 490px; font-size: 220px; }
+        #c07-xl { left: 140px; top: 720px; font-size: 36px; white-space: nowrap; }
+        /* B: how it is shared */
+        #c07-bk { left: 140px; top: 140px; }
+        #c07-bh { left: 140px; top: 196px; width: 1600px; font-size: 80px; }
+        #c07-pie { left: 140px; top: 380px; width: 1640px; height: 150px; display: flex; box-shadow: 12px 14px 0 rgba(21, 19, 15, 0.22); }
+        .c07-seg { height: 100%; transform-origin: 0 50%; position: relative; }
+        #c07-eq { width: 50%; background: var(--color-money); background-image: repeating-linear-gradient(90deg, transparent 0 39px, rgba(255, 255, 255, 0.55) 39px 41px); }
+        #c07-merit { width: 25%; background: #6b2f72; clip-path: polygon(0 70%, 20% 70%, 20% 55%, 40% 55%, 40% 40%, 60% 40%, 60% 25%, 80% 25%, 80% 0, 100% 0, 100% 100%, 0 100%); }
+        #c07-fac { width: 25%; background: #a4a0ab; }
+        .c07-pl { top: 560px; font-family: var(--label); white-space: nowrap; }
+        .c07-pl b { display: block; font-family: var(--num); font-weight: 400; font-size: 72px; line-height: 1; color: var(--color-money); }
+        .c07-pl span { font-weight: 500; font-size: 34px; }
+        #c07-l1 { left: 140px; } #c07-l2 { left: 960px; } #c07-l3 { left: 1370px; }
+        #c07-globe { left: 1640px; top: 700px; width: 190px; }
+        #c07-globe img { width: 190px; }
+        #c07-over { left: 760px; top: 760px; }
+        #c07-each { left: 140px; top: 720px; }
+        /* C: top and bottom */
+        #c07-ck { left: 140px; top: 140px; }
+        #c07-ch { left: 140px; top: 196px; width: 760px; font-size: 80px; }
+        .c07-cb { bottom: 300px; width: 300px; transform-origin: 50% 100%; background-color: #f0c3cb; background-image: url("assets/img/notes.png"); background-size: 300px auto; background-repeat: repeat-y; background-position: 50% 100%; box-shadow: 10px 0 0 rgba(21, 19, 15, 0.18); }
+        #c07-city { left: 1000px; height: 560px; }
+        #c07-shu { left: 1450px; height: 350px; }
+        .c07-cv { width: 300px; text-align: center; font-family: var(--num); font-size: 96px; color: var(--color-money); white-space: nowrap; }
+        #c07-cv1 { left: 1000px; top: 120px; }
+        #c07-cv2 { left: 1450px; top: 330px; }
+        .c07-cx { bottom: 196px; width: 340px; text-align: center; font-family: var(--label); font-weight: 700; font-size: 32px; white-space: nowrap; }
+        .c07-cx small { display: block; font-weight: 500; font-size: 28px; color: var(--grey); }
+        #c07-axis2 { left: 960px; bottom: 296px; width: 880px; height: 6px; background: var(--color-ink); }
+        #c07-gap { left: 140px; top: 470px; width: 720px; font-size: 40px; line-height: 1.3; }
+        #c07-csrc { left: 140px; top: 640px; }
+      </style>
+      <div id="c07-root" data-composition-id="c07" data-width="1920" data-height="1080">
+        <div class="bg clip" id="c07-bg" data-start="0" data-duration="67.8" data-track-index="0"></div>
+
+        <div class="stage" id="c07-a">
+          <div class="abs kick money" id="c07-kick">Chapter 5 · The money machine</div>
+          <div class="abs head" id="c07-head">What one season of live football costs</div>
+          <div class="abs c07-bar" id="c07-b1"></div>
+          <div class="abs c07-bar" id="c07-b2"></div>
+          <div class="abs c07-bar" id="c07-b3"></div>
+          <div class="abs" id="c07-axis"></div>
+          <div class="abs c07-val" id="c07-v1">£11m</div>
+          <div class="abs c07-val" id="c07-v2">£61m</div>
+          <div class="abs c07-val" id="c07-v3">£1.68bn</div>
+          <div class="abs" id="c07-v3s">↑ OFF THE CHART</div>
+          <div class="abs c07-x" style="left:1000px">1988 · ITV<small>£44m / 4 yrs</small></div>
+          <div class="abs c07-x" style="left:1290px">1992 · SKY<small>£304m / 5 yrs</small></div>
+          <div class="abs c07-x" style="left:1580px">2025 · SKY + TNT<small>£6.7bn / 4 yrs</small></div>
+          <div class="abs" id="c07-ring"></div>
+          <div class="abs chip money" id="c07-deal">2025–29 · £6.7BN UK DEAL</div>
+          <div class="abs num money" id="c07-x152"><span class="uline"><i id="c07-ul"></i><b>×152</b></span></div>
+          <div class="abs lbl" id="c07-xl">a season, compared with 1988</div>
+        </div>
+
+        <div class="stage" id="c07-b">
+          <div class="abs kick money" id="c07-bk">How the UK TV money is split</div>
+          <div class="abs head" id="c07-bh">Every club gets a big, guaranteed share</div>
+          <div class="abs" id="c07-pie">
+            <div class="c07-seg" id="c07-eq"></div>
+            <div class="c07-seg" id="c07-merit"></div>
+            <div class="c07-seg" id="c07-fac"></div>
+          </div>
+          <div class="abs c07-pl" id="c07-l1"><b>50%</b><span>equal for all 20 clubs</span></div>
+          <div class="abs c07-pl" id="c07-l2"><b>25%</b><span>by league position</span></div>
+          <div class="abs c07-pl" id="c07-l3"><b>25%</b><span>by games shown on TV</span></div>
+          <div class="abs" id="c07-globe"><img class="cut" src="assets/img/globe.png" alt="" /></div>
+          <div class="abs chip money" id="c07-each">≈ £31M PER CLUB · 2023/24</div>
+          <div class="abs chip" id="c07-over">OVERSEAS RIGHTS · MOSTLY SHARED EQUALLY</div>
+        </div>
+
+        <div class="stage" id="c07-c">
+          <div class="abs kick money" id="c07-ck">Central payments · 2023/24</div>
+          <div class="abs head" id="c07-ch">Even last place is rich</div>
+          <div class="abs lbl" id="c07-gap">The champions got only about 1.6 times as much as the bottom club.</div>
+          <div class="abs src" id="c07-csrc">Premier League payments, as reported</div>
+          <div class="abs c07-cb" id="c07-city"></div>
+          <div class="abs c07-cb" id="c07-shu"></div>
+          <div class="abs" id="c07-axis2"></div>
+          <div class="abs c07-cv" id="c07-cv1">£176m</div>
+          <div class="abs c07-cv" id="c07-cv2">£110m</div>
+          <div class="abs c07-cx" style="left:980px">MAN CITY<small>1st · champions</small></div>
+          <div class="abs c07-cx" style="left:1430px">SHEFFIELD UTD<small>20th · relegated</small></div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const S = 245.4;
+          const T = (a) => +(a - S).toFixed(3);
+          const tl = gsap.timeline({ paused: true });
+          const pop = (sel, a, rot = 0) => tl.fromTo(sel, { opacity: 0, scale: 1.7, rotation: rot }, { opacity: 1, scale: 1, rotation: rot, duration: 0.3, ease: "back.out(2)" }, T(a));
+          const blurIn = (sel, a) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, T(a));
+          const fade = (sel, a, d = 0.3) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, T(a));
+          const growY = (sel, a, d = 0.8) => tl.fromTo(sel, { scaleY: 0 }, { scaleY: 1, duration: d, ease: "power4.out" }, T(a));
+          const growX = (sel, a, d = 0.6) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power4.out" }, T(a));
+          const out = (sel, a, d = 0.25) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, T(a));
+
+          // A — the price of one season, 1988 → 1992 → today
+          blurIn("#c07-kick", 246.2);
+          blurIn("#c07-head", 247.5);
+          fade("#c07-axis, .c07-x", 247.8, 0.3);
+          growY("#c07-b1", 248.2, 0.5);
+          fade("#c07-v1", 248.5);
+          growY("#c07-b2", 254.8);
+          fade("#c07-v2", 255.5);
+          tl.fromTo("#c07-deal", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, T(258.3));
+          growY("#c07-b3", 262.4, 1.3);
+          pop("#c07-v3", 267.2);
+          fade("#c07-v3s", 267.6);
+          tl.fromTo("#c07-x152", { opacity: 0, scale: 1.25, transformOrigin: "0% 60%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, T(270.9));
+          growX("#c07-ul", 271.3, 0.5);
+          fade("#c07-xl", 271.6);
+          tl.fromTo("#c07-ring", { opacity: 0, scale: 1.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.35, ease: "back.out(2)" }, T(273.0));
+          tl.to("#c07-a", { x: -1920, duration: 0.45, ease: "power3.in" }, T(276.0));
+
+          // B — one bar that fills in as each share is named
+          blurIn("#c07-bk", 276.4);
+          blurIn("#c07-bh", 276.7);
+          fade("#c07-pie", 279.8, 0.1);
+          growX("#c07-eq", 280.3, 0.8);
+          fade("#c07-l1", 281.0);
+          pop("#c07-each", 282.6, -1);
+          growX("#c07-merit", 286.1, 0.6);
+          fade("#c07-l2", 286.6);
+          growX("#c07-fac", 290.0, 0.6);
+          fade("#c07-l3", 290.5);
+          tl.fromTo("#c07-globe", { opacity: 0, x: 200, rotation: 20 }, { opacity: 1, x: 0, rotation: 0, duration: 0.7, ease: "expo.out" }, T(294.0));
+          pop("#c07-over", 294.6, -1);
+          out("#c07-b", 297.7, 0.3);
+
+          // C — champions against the bottom club
+          blurIn("#c07-ck", 298.1);
+          blurIn("#c07-ch", 298.4);
+          fade("#c07-axis2, .c07-cx", 298.6);
+          growY("#c07-city", 302.0, 0.9);
+          pop("#c07-cv1", 304.6);
+          growY("#c07-shu", 307.0, 0.9);
+          pop("#c07-cv2", 310.2);
+          fade("#c07-gap", 308.9);
+          fade("#c07-csrc", 309.2);
+          // every cut-out drifts slowly for the whole chapter, so a held frame is never frozen
+          tl.fromTo("#c07-root img.cut", { scale: 1 }, { scale: 1.07, duration: 67.8, ease: "none" }, 0);
+          window.__timelines["c07"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

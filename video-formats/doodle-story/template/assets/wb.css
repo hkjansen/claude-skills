@@ -1,0 +1,49 @@
+/* Whiteboard explainer: McDonald's AI pricing. Channel palette (dark red / orange) on a white board. */
+@font-face { font-family: "WB Hand"; src: url("fonts/wb-hand.woff2") format("woff2"); font-weight: 500; }
+
+:root {
+  --board: #ffffff;
+  --ink: #1d1b1a;
+  --red: #8e1b14;
+  --orange: #f0772b;
+  --orange-text: #cf5a12; /* orange for text: same hue, 3:1+ on white */
+  --grey: #8a837d;
+  --hand: "WB Hand", sans-serif;
+}
+
+/* Board ground (index) */
+#board { position: absolute; inset: 0; background: var(--board); }
+
+/* Scene layers (created by wb.js inside each scene root) */
+.wb-wrap { position: absolute; inset: 0; }
+.wb-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.wb-svg path, .wb-svg line, .wb-svg circle, .wb-svg rect, .wb-svg polyline, .wb-svg ellipse { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.wb-svg .red { stroke: var(--red); }
+.wb-svg .orange { stroke: var(--orange); }
+.wb-svg .thin { stroke-width: 4; }
+.wb-svg .fat { stroke-width: 10; }
+.wb-svg .fill-o { fill: rgba(240,119,43,0.22); }
+
+.wb-t { position: absolute; font-family: var(--hand); font-weight: 500; color: var(--ink); white-space: nowrap; line-height: 1.2; }
+.wb-t span { display: inline-block; }
+.wb-t.red { color: var(--red); }
+.wb-t.orange { color: var(--orange-text); }
+.wb-t.grey { color: var(--grey); }
+
+.wb-img { position: absolute; display: block; }
+.wb-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.wb-hand { position: absolute; left: 0; top: 0; width: 440px; height: 440px; z-index: 50; pointer-events: none; }
+
+.wb-stamp { position: absolute; font-family: var(--hand); color: var(--red); border: 7px solid var(--red); border-radius: 14px; padding: 6px 26px; white-space: nowrap; line-height: 1.2; }
+.wb-box { position: absolute; border-radius: 18px; }
+
+/* ---- 9:16 frame furniture (index): content lives between y 260 and 1240 ---- */
+/* Series tag + handle sit below the Reels/Shorts top bar */
+#series { position: absolute; left: 60px; top: 150px; height: 72px; padding: 0 30px; display: flex; align-items: center; font-family: var(--hand); font-weight: 500; font-size: 40px; color: var(--ink); background: #fff3e8; border: 4px solid var(--orange); border-radius: 36px; box-shadow: 5px 5px 0 var(--red); z-index: 90; }
+#handle { position: absolute; right: 60px; top: 166px; height: 44px; font-family: var(--hand); font-weight: 500; font-size: 36px; color: var(--grey); z-index: 90; }
+
+/* Captions sit above the bottom UI band (Reels covers roughly the lowest 400px) */
+.cap { position: absolute; z-index: 100; left: 0; top: 1270px; width: 1080px; height: 120px; display: flex; align-items: center; justify-content: center; }
+.cap span { font-family: var(--hand); font-weight: 500; font-size: 52px; line-height: 1.25; color: var(--ink); background: rgba(255,255,255,0.95); border: 3px solid var(--ink); border-radius: 18px; padding: 10px 30px; white-space: nowrap; box-shadow: 6px 6px 0 rgba(142,27,20,0.85); }
+.src { position: absolute; z-index: 100; left: 0; top: 1412px; width: 1080px; height: 50px; display: flex; align-items: center; justify-content: center; }
+.src span { font-family: var(--hand); font-weight: 500; font-size: 30px; color: var(--grey); white-space: nowrap; }

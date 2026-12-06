@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        @font-face { font-family: "Anton"; src: url("assets/fonts/anton-400.woff2") format("woff2"); font-weight: 400; }
+        #{{ID}}-root { position: absolute; inset: 0; overflow: hidden; }
+        /* A: first stage. Place every element with left/top here; GSAP only animates transforms and opacity. */
+        #{{ID}}-kick { left: 140px; top: 150px; }
+        #{{ID}}-head { left: 140px; top: 230px; width: 1200px; font-size: 110px; }
+      </style>
+      <div id="{{ID}}-root" data-composition-id="{{ID}}" data-width="1920" data-height="1080">
+        <div class="bg {{BG}} clip" id="{{ID}}-bg" data-start="0" data-duration="{{D}}" data-track-index="0"></div>
+
+        <div class="stage" id="{{ID}}-a">
+          <div class="abs kick accent" id="{{ID}}-kick">{{KICKER}}</div>
+          <div class="abs head" id="{{ID}}-head">{{TITLE}}</div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const S = {{S}}; // scaffold: panel start on the film timeline
+          const D = {{D}}; // scaffold: panel duration
+          const T = (a) => +(a - S).toFixed(3); // beats are written in absolute VO seconds (vo-timing.json)
+          const tl = gsap.timeline({ paused: true });
+          const pop = (sel, a, rot = 0) => tl.fromTo(sel, { opacity: 0, scale: 1.7, rotation: rot }, { opacity: 1, scale: 1, rotation: rot, duration: 0.3, ease: "back.out(2)" }, T(a));
+          const slideX = (sel, a, dx, rot = 0, d = 0.6) => tl.fromTo(sel, { opacity: 0, x: dx, rotation: rot }, { opacity: 1, x: 0, rotation: rot, duration: d, ease: "expo.out" }, T(a));
+          const slideY = (sel, a, dy, rot = 0, d = 0.6) => tl.fromTo(sel, { opacity: 0, y: dy, rotation: rot }, { opacity: 1, y: 0, rotation: rot, duration: d, ease: "expo.out" }, T(a));
+          const blurIn = (sel, a) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, T(a));
+          const fade = (sel, a, d = 0.3) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, T(a));
+          const grow = (sel, a, d = 1.2) => tl.fromTo(sel, { scaleY: 0 }, { scaleY: 1, duration: d, ease: "power4.out" }, T(a));
+          const out = (sel, a, d = 0.25) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, T(a));
+
+          // Beats (from vo-timing.json; land each visual on its phrase):
+{{BEATS}}
+          blurIn("#{{ID}}-kick", {{FIRST}});
+          blurIn("#{{ID}}-head", {{SECOND}});
+
+          // every cut-out drifts slowly for the whole chapter, so a held frame is never frozen
+          const cuts = document.querySelectorAll("#{{ID}}-root img.cut");
+          if (cuts.length) tl.fromTo(cuts, { scale: 1 }, { scale: 1.07, duration: D, ease: "none" }, 0);
+          window.__timelines["{{ID}}"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

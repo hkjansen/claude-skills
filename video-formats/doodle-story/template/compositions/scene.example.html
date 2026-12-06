@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #s3-root { position: absolute; inset: 0; overflow: hidden; }
+      </style>
+      <div id="s3-root" data-composition-id="s3" data-width="1080" data-height="1920"></div>
+      <script>
+        // EXAMPLE scene (stacked option panels, correct one last). Rename s3, replace content.
+        // Scene 3: three ways to price with AI. By time ✗, by person ✗, by store ✓ (McDonald's, last).
+        // Board rule: visuals, numbers and short labels worded differently from the caption, never the caption itself.
+        WB.build("s3", (S, C) => {
+          const title = S.text("三種定價", { x: 60, y: 262, size: 66 });
+          S.write(title, 0.1, 0.8);
+
+          // 1. by time (surge)
+          const p1 = S.rect(60, 370, 960, 250, 24);
+          S.draw(p1, C[1] - 0.3, 0.5, { hand: false });
+          const clock = S.circle(185, 495, 78);
+          const hands = [S.line(185, 495, 185, 438, "fat"), S.line(185, 495, 228, 518, "fat")];
+          const l1 = S.text("因時而異", { x: 320, y: 420, size: 62 });
+          const sub1 = S.text("Uber 式・隨時變價", { x: 320, y: 506, size: 38, cls: "grey" });
+          S.draw(clock, C[1] + 0.1, 0.5);
+          S.draw(hands, C[1] + 0.6, 0.2);
+          S.write(l1, C[1] + 0.9, 0.7);
+          S.write(sub1, C[1] + 1.7, 0.8);
+          S.draw(S.cross(930, 495, 100, "red fat"), C[2] + 0.3, 0.4);
+
+          // 2. by person (personalised)
+          const p2 = S.rect(60, 650, 960, 250, 24);
+          S.draw(p2, C[3] - 0.3, 0.5, { hand: false });
+          const person = (cx, cy) => [S.circle(cx, cy - 34, 28), S.path(`M${cx - 52} ${cy + 58} Q${cx - 50} ${cy + 6} ${cx} ${cy + 4} Q${cx + 50} ${cy + 6} ${cx + 52} ${cy + 58}`)];
+          const l2 = S.text("因人而異", { x: 320, y: 700, size: 62 });
+          const sub2 = S.text("A：$5.99　B：$6.49", { x: 320, y: 786, size: 38, cls: "grey" });
+          S.draw(person(140, 775), C[3] + 0.1, 0.4);
+          S.draw(person(250, 775), C[3] + 0.5, 0.4);
+          S.write(l2, C[3] + 0.9, 0.7);
+          S.write(sub2, C[3] + 1.7, 0.8);
+          S.draw(S.cross(930, 775, 100, "red fat"), C[4] + 0.2, 0.4);
+
+          // 3. by store (what McDonald's does)
+          const p3 = S.rect(60, 930, 960, 270, 24);
+          S.draw(p3, C[5] - 0.3, 0.5, { hand: false });
+          const st = S.img("assets/img/storefront.png", 85, 955, 220, 220);
+          const l3 = S.text("因店而異", { x: 320, y: 985, size: 62, cls: "orange" });
+          const sub3 = S.text("每間分店 × 每款產品", { x: 320, y: 1071, size: 38 });
+          S.reveal(st, C[5] + 0.1, 0.7);
+          S.write(l3, C[5] + 0.9, 0.7);
+          S.write(sub3, C[5] + 1.7, 0.9);
+          S.draw(S.check(930, 1065, 100, "orange fat"), C[6] + 0.1, 0.4);
+          S.draw(S.rect(50, 920, 980, 290, 28, "orange fat"), C[6] + 0.6, 0.8);
+        });
+      </script>
+    </template>
+  </body>
+</html>

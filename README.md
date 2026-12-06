@@ -1,80 +1,59 @@
 # Claude Skills by Jansen Lu
 
-A collection of custom Claude (Cowork) skills for digital marketing and SEO — built for Hong Kong and Taiwan markets.
+Custom Claude skills I built for my YouTube channel, video production and content marketing in Hong Kong and Taiwan.
 
-## How to Install a Skill
+## How to install a skill
 
-1. Download the `.skill` file from the folder you want
-2. In the Claude desktop app (Cowork mode), go to **Settings → Plugins & Skills → Install from file**
-3. Select the `.skill` file
-4. The skill will appear automatically in your Claude session
+1. Open the skill's folder below and download its `.skill` file.
+2. In the Claude app, go to **Settings → Capabilities → Skills** and upload the file.
+3. For Claude Code, unzip the `.skill` file into `~/.claude/skills/`.
 
----
+## 🎬 YouTube Pipeline
 
-## Skills
+My @JansenLu channel workflow, from idea research to the finished video.
 
-### 🔍 First Page Ranker
+| Skill | What it does |
+|---|---|
+| [`yt-vidiq-research`](./youtube-pipeline/yt-vidiq-research/) | Pulls VidIQ data for a video idea (search demand, title scores, competitors) as a quick check or a full research brief. |
+| [`analyze-vidiq-data`](./youtube-pipeline/analyze-vidiq-data/) | Reads VidIQ numbers against benchmarks and gives a clear go / no-go verdict on a video idea. |
+| [`video-story`](./youtube-pipeline/video-story/) | Turns a researched video idea into a full story doc: titles, hooks, a timed outline and Shorts ideas. |
+| [`yt-video-story-builder`](./youtube-pipeline/yt-video-story-builder/) | Same as video-story, under an older name. |
+| [`jansen-yt-edit`](./youtube-pipeline/jansen-yt-edit/) | Edits a long talking-head YouTube video in HyperFrames, from raw recording to final video, captions, chapters and description. |
+| [`jansen-yt-file-delivery`](./youtube-pipeline/jansen-yt-file-delivery/) | Makes sure every file for the YouTube channel is saved to the right folder, with clickable links. |
 
-**What it does:** Full Google SERP analysis for any keyword. Give it a keyword and it will:
-- Pull the top 10 ranking URLs
-- Identify the dominant search intent
-- Extract H1/H2 headings with frequency analysis
-- Spot 6 content gaps your competitors are missing
-- Generate a full SEO article outline (H1/H2/H3 + word counts + 30 semantic keywords)
-- Write 8 FAQ schema Q&A pairs ready for structured data
+## 🎞️ Video Formats
 
-**Languages:** Works in Traditional Chinese (HK/TW) and English — output language matches your keyword language.
+Ready-made styles for other kinds of videos and reels.
 
-**How to trigger:** Just say something like:
-- `幫我用 First Page Ranker 分析「香港數碼營銷顧問」`
-- `Run First Page Ranker for the keyword: Hong Kong social media expert`
+| Skill | What it does |
+|---|---|
+| [`vox-storyteller`](./video-formats/vox-storyteller/) | Makes a Vox-style 16:9 explainer video from a topic: research, script, voice-over, collage visuals, captions and music. |
+| [`vox-news-video`](./video-formats/vox-news-video/) | Makes a Vox-style news explainer with AI narration and AI-made paper-diorama clips. |
+| [`doodle-story`](./video-formats/doodle-story/) | Makes 9:16 hand-drawn whiteboard explainer reels from research notes, synced to a recorded voice-over. |
+| [`highlight-video-producer`](./video-formats/highlight-video-producer/) | Cuts highlight videos from long live-stream recordings, with topic labels and re-timed subtitles. |
+| [`travel-reel-series-style`](./video-formats/travel-reel-series-style/) | A calm, consistent look for 9:16 travel reels: big location opener, simple captions, ending info card. |
+| [`jansreel`](./video-formats/jansreel/) | A casual summer take on the travel reel style, with playful sticker captions. |
 
-📁 [`first-page-ranker/`](./first-page-ranker/)
+## ✍️ Writing & Social
 
----
+Posts, captions, articles, LinkedIn and content calendars.
 
-### ✍️ Story First Writer
+| Skill | What it does |
+|---|---|
+| [`story-first-writer`](./writing-social/story-first-writer/) | Writes posts, captions, articles and emails with the Story First formula: story first, lesson second, pitch last. |
+| [`calendar-month-generator`](./writing-social/calendar-month-generator/) | Builds a monthly content calendar for Hong Kong, Taiwan and the UK, with every date checked online. |
+| [`better-linkedin`](./writing-social/better-linkedin/) | Writes and checks LinkedIn posts so AI search tools like ChatGPT and Perplexity are more likely to quote them. |
+| [`linkedin-ai-visibility`](./writing-social/linkedin-ai-visibility/) | Earlier version of better-linkedin. |
+| [`linkedin-ready`](./writing-social/linkedin-ready/) | Checks a LinkedIn draft before posting (hashtags, comment prompts, AI-sounding writing) and suggests fixes. |
 
-**What it does:** Writes FB posts, IG captions, blog articles, and eDM copy using the "Story First" formula — personal anecdote first, lesson second, pitch last. Uses the AIA structure (Anecdote → Insight → Application) with curiosity-gap hooks and short punchy paragraphs.
+## 🧰 Utilities
 
-**Languages:** Defaults to Traditional Chinese (HK standard, no Cantonese) unless English is requested.
+Thinking, research and safety tools.
 
-**How to trigger:**
-- `幫我寫一篇關於...的 FB 貼文`
-- `Write a Story First post about...`
-
-📁 [`story-first-writer/`](./story-first-writer/)
-
----
-
-## About
-
-Built by [Jansen Lu](https://github.com/hkjansen) — digital & social media marketing consultant based in Hong Kong.
-
-> These skills are designed for the Claude desktop app (Cowork mode). Requires Claude in Chrome for full SEO crawling functionality in First Page Ranker.
-
-### 🎬 Jan VidIQ Researcher
-
-**What it does:** Pulls measured VidIQ data for the @JansenLu YouTube channel, including search demand, title scores, competitor checks and dated HTML research briefs with visual evidence.
-
-**How to trigger:** Say things like:
-- `Research this YouTube idea with VidIQ`
-- `How much do people search [topic]?`
-- `Score these titles`
-
-📁 [`jan-vidiq-researcher/`](./jan-vidiq-researcher/)
-
+| Skill | What it does |
+|---|---|
+| [`jans-think-tank`](./utilities/jans-think-tank/) | Gathers a panel of AI specialists to debate a hard decision, then gives a final recommendation. |
 
 ---
 
-### 🌴 JansReel
-
-**What it does:** Edits 9:16 travel reels and vertical shorts in a casual summer series style: relaxed pacing, a big type-only location opener, sunny sticker-style captions placed inside the IG Reels safe zone, and an ending info card with rating, transport and tips rows. No logo or local creative files needed — every graphic is drawn in the video.
-
-**Languages:** Captions in Traditional Chinese (standard written Chinese, no Cantonese).
-
-**How to trigger:**
-- `/jansreel`
-- `Make a summer travel reel from these clips`
-
-📁 [`jansreel/`](./jansreel/)
+Built by [Jansen Lu](https://github.com/hkjansen), digital and social media marketing consultant in Hong Kong.

@@ -1,0 +1,128 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        @font-face { font-family: "Anton"; src: url("assets/fonts/anton-400.woff2") format("woff2"); font-weight: 400; }
+        #c06-root { position: absolute; inset: 0; overflow: hidden; }
+        /* A: a reason to buy a dish */
+        #c06-kick { left: 140px; top: 150px; }
+        #c06-hotel { left: 150px; top: 230px; width: 440px; }
+        #c06-hotel img { width: 440px; }
+        #c06-date { left: 170px; top: 520px; }
+        #c06-dish { left: 900px; top: 150px; width: 660px; }
+        #c06-dish img { width: 660px; }
+        #c06-q { left: 140px; top: 640px; width: 760px; font-size: 76px; }
+        #c06-ball { left: 1120px; top: 260px; width: 210px; }
+        #c06-ball img { width: 210px; }
+        #c06-live { left: 1000px; top: 760px; }
+        /* B: the battering ram */
+        #c06-ram { left: 140px; top: 400px; width: 760px; }
+        #c06-ram img { width: 760px; }
+        #c06-quote { left: 1000px; top: 170px; width: 860px; font-size: 104px; }
+        #c06-attr { left: 1005px; top: 300px; font-size: 32px; color: var(--grey); white-space: nowrap; }
+        #c06-wall { left: 1340px; top: 430px; width: 420px; height: 380px; background: var(--color-ink); color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--num); font-size: 110px; line-height: 0.95; }
+        /* C: kick-off and the subscription */
+        #c06-ko { left: 140px; top: 140px; font-size: 190px; color: var(--color-money); }
+        #c06-kol { left: 145px; top: 330px; font-size: 40px; white-space: nowrap; }
+        #c06-ball2 { left: 1560px; top: 120px; width: 230px; }
+        #c06-ball2 img { width: 230px; }
+        #c06-dish2 { left: 140px; top: 470px; width: 300px; }
+        #c06-dish2 img { width: 300px; }
+        #c06-plus { left: 460px; top: 520px; font-size: 120px; }
+        #c06-rcv { left: 560px; top: 560px; width: 380px; }
+        #c06-rcv img { width: 380px; }
+        #c06-sub { left: 560px; top: 700px; }
+        .c06-step { bottom: 200px; width: 110px; background: var(--color-money); transform-origin: 50% 100%; }
+        #c06-steps-l { left: 1100px; top: 360px; font-size: 40px; white-space: nowrap; }
+        #c06-steps-n { left: 1100px; top: 900px; font-size: 28px; color: var(--grey); white-space: nowrap; }
+      </style>
+      <div id="c06-root" data-composition-id="c06" data-width="1920" data-height="1080">
+        <div class="bg sky clip" id="c06-bg" data-start="0" data-duration="40.2" data-track-index="0"></div>
+
+        <div class="stage" id="c06-a">
+          <div class="abs kick money" id="c06-kick">Chapter 4 · Why Sky paid</div>
+          <div class="abs" id="c06-hotel"><img class="cut" src="assets/img/hotel.png" alt="" /></div>
+          <div class="abs chip red" id="c06-date">18 MAY 1992</div>
+          <div class="abs" id="c06-dish"><img class="cut" src="assets/img/dish.png" alt="" /></div>
+          <div class="abs head" id="c06-q">What would make people buy a dish?</div>
+          <div class="abs" id="c06-ball"><img class="cut" src="assets/img/ball.png" alt="" /></div>
+          <div class="abs chip money" id="c06-live">LIVE · ONLY ON SKY</div>
+        </div>
+
+        <div class="stage" id="c06-b">
+          <div class="abs" id="c06-wall">PAY<br />TV</div>
+          <div class="abs" id="c06-ram"><img class="cut" src="assets/img/ram.png" alt="" /></div>
+          <div class="abs head" id="c06-quote">“A battering ram”</div>
+          <div class="abs lbl" id="c06-attr">Rupert Murdoch on sport and pay TV, 1996</div>
+        </div>
+
+        <div class="stage" id="c06-c">
+          <div class="abs num" id="c06-ko">15.08.1992</div>
+          <div class="abs lbl" id="c06-kol">The first Premier League kick-off</div>
+          <div class="abs" id="c06-ball2"><img class="cut" src="assets/img/ball.png" alt="" /></div>
+          <div class="abs" id="c06-dish2"><img class="cut" src="assets/img/dish.png" alt="" /></div>
+          <div class="abs num" id="c06-plus">+</div>
+          <div class="abs" id="c06-rcv"><img class="cut" src="assets/img/receiver.png" alt="" /></div>
+          <div class="abs chip money" id="c06-sub">+ A MONTHLY SUBSCRIPTION</div>
+          <div class="abs lbl" id="c06-steps-l">Every new deal, a higher price</div>
+          <div class="abs c06-step" style="left:1100px;height:90px"></div>
+          <div class="abs c06-step" style="left:1240px;height:170px"></div>
+          <div class="abs c06-step" style="left:1380px;height:260px"></div>
+          <div class="abs c06-step" style="left:1520px;height:360px"></div>
+          <div class="abs c06-step" style="left:1660px;height:470px"></div>
+          <div class="abs src" id="c06-steps-n">Illustrative</div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const S = 206.1;
+          const T = (a) => +(a - S).toFixed(3);
+          const tl = gsap.timeline({ paused: true });
+          const pop = (sel, a, rot = 0) => tl.fromTo(sel, { opacity: 0, scale: 1.7, rotation: rot }, { opacity: 1, scale: 1, rotation: rot, duration: 0.3, ease: "back.out(2)" }, T(a));
+          const slideX = (sel, a, dx, rot = 0, d = 0.6) => tl.fromTo(sel, { opacity: 0, x: dx, rotation: rot }, { opacity: 1, x: 0, rotation: rot, duration: d, ease: "expo.out" }, T(a));
+          const blurIn = (sel, a) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, T(a));
+          const fade = (sel, a, d = 0.3) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, T(a));
+          const out = (sel, a, d = 0.25) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: d, ease: "power2.in" }, T(a));
+
+          // A — back to the night; Sky needs a reason to sell dishes
+          blurIn("#c06-kick", 206.9);
+          tl.fromTo("#c06-hotel", { opacity: 0, y: 80, rotation: -3 }, { opacity: 1, y: 0, rotation: -3, duration: 0.6, ease: "expo.out" }, T(207.9));
+          pop("#c06-date", 208.6, -2);
+          slideX("#c06-dish", 211.2, 700, 0, 0.7);
+          blurIn("#c06-q", 214.0);
+          // the ball flies in from the left and lands in the dish
+          tl.fromTo("#c06-ball", { opacity: 0, x: -900, y: 300, rotation: -200 }, { opacity: 1, x: 0, y: 0, rotation: 0, duration: 0.8, ease: "power3.out" }, T(217.4));
+          pop("#c06-live", 220.0, -2);
+          out("#c06-a", 222.5, 0.3);
+
+          // B — the battering ram hits pay TV
+          slideX("#c06-ram", 222.8, -700, 0, 0.7);
+          blurIn("#c06-quote", 223.6);
+          fade("#c06-attr", 224.6);
+          tl.fromTo("#c06-wall", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, T(226.0));
+          tl.to("#c06-ram", { x: 470, duration: 0.42, ease: "power4.in" }, T(228.6));
+          tl.to("#c06-wall", { x: 40, rotation: 6, duration: 0.12, ease: "power2.out" }, T(229.02));
+          tl.to("#c06-wall", { x: 18, rotation: 3, duration: 0.5, ease: "elastic.out(1, 0.5)" }, T(229.14));
+          tl.to("#c06-b", { y: -1080, duration: 0.45, ease: "power3.in" }, T(229.9));
+
+          // C — kick-off, then what it took to watch, then the price only rose
+          tl.fromTo("#c06-ko", { opacity: 0, scale: 1.2, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.in" }, T(230.3));
+          fade("#c06-kol", 231.0);
+          tl.fromTo("#c06-ball2", { opacity: 0, x: 500, rotation: 360 }, { opacity: 1, x: 0, rotation: 0, duration: 0.9, ease: "power3.out" }, T(230.9));
+          slideX("#c06-dish2", 235.7, -300, -4);
+          pop("#c06-plus", 236.4);
+          slideX("#c06-rcv", 236.7, 300);
+          pop("#c06-sub", 237.6, -1.5);
+          blurIn("#c06-steps-l", 240.0);
+          tl.fromTo(".c06-step", { scaleY: 0 }, { scaleY: 1, duration: 0.6, stagger: 0.45, ease: "power4.out" }, T(240.4));
+          fade("#c06-steps-n", 241.0);
+          // every cut-out drifts slowly for the whole chapter, so a held frame is never frozen
+          tl.fromTo("#c06-root img.cut", { scale: 1 }, { scale: 1.07, duration: 40.2, ease: "none" }, 0);
+          window.__timelines["c06"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+interface:
+  display_name: "JansThinkTank"
+  short_description: "Tiered multi-agent debate for difficult decisions"
+  default_prompt: "Use $jans-think-tank brief to examine this decision from five independent perspectives and give me the Chairman's synthesis."
+
+policy:
+  allow_implicit_invocation: true
