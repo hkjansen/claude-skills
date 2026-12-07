@@ -1,5 +1,5 @@
 ---
-name: long-to-reels
+name: doac-format
 description: Turn a long-form recording (Jansen's YouTube talk, a podcast or an interview) into a set of 9:16 Reels / Shorts using two proven templates, A｜完整答案型 (reach) and B｜懸念預告型 (conversion), derived from a frame-by-frame study of The Diary Of A CEO's top Instagram reels. Always works in two stages - first a written clip plan (which moments, which template, title cards, first lines, cut list, caption copy) for Jansen to approve, and only after his approval builds the clips in HyperFrames, renders, masters and delivers them with IG captions. Use whenever Jansen asks to cut Reels, Shorts, 短片, 精華短片 or clips from a long video, episode, podcast or interview; asks for 「A 型 / B 型」, 完整答案型, 懸念預告型 or 「DOAC 模板」 clips; or hands over a recording and says "make reels from this", even if he doesn't name the skill. Not for editing the long-form video itself (jansen-yt-edit), 16:9 highlight compilations (highlight-video-producer), whiteboard explainers (doodle-story) or travel reels (jansreel).
 ---
 

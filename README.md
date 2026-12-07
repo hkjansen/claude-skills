@@ -33,7 +33,7 @@ Ready-made styles for other kinds of videos and reels.
 | [`highlight-video-producer`](./video-formats/highlight-video-producer/) | Cuts highlight videos from long live-stream recordings, with topic labels and re-timed subtitles. |
 | [`travel-reel-series-style`](./video-formats/travel-reel-series-style/) | A calm, consistent look for 9:16 travel reels: big location opener, simple captions, ending info card. |
 | [`jansreel`](./video-formats/jansreel/) | A casual summer take on the travel reel style, with playful sticker captions. |
-| [`long-to-reels`](./video-formats/long-to-reels/) | Turns a long video, podcast or interview into 9:16 Reels with two templates from a study of The Diary Of A CEO's top reels: A for reach, B for comments. Plans the clips first, builds after your OK. |
+| [`doac-format`](./video-formats/doac-format/) | Turns a long video, podcast or interview into 9:16 Reels with two templates from a study of The Diary Of A CEO's top reels: A for reach, B for comments. Plans the clips first, builds after your OK. |
 
 ## ✍️ Writing & Social
 

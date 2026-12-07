@@ -61,7 +61,7 @@ a 0.2 s fade as captions start. Hard cuts between B stretches; no transitions.
    progress watchdog).
 5. Master: `python3 ~/.claude/skills/jansen-yt-edit/scripts/master_audio.py renders/clip-01-b-raw.mp4 "renders/<Episode> - clip 01 B.mp4"`
    (−14 LUFS, TP ≈ −2).
-6. Verify: `python3 ~/.claude/skills/long-to-reels/scripts/pace_check.py "renders/<file>.mp4" --template B`
+6. Verify: `python3 ~/.claude/skills/doac-format/scripts/pace_check.py "renders/<file>.mp4" --template B`
    for every clip, plus ffprobe for 1080×1920, 30 fps, audio present. Spot-check frame 0 (it is the
    thumbnail), the payoff and the last frame.
 
