@@ -17,14 +17,15 @@ Traditional characters, no Cantonese (scan for 嘅冇俾佢哋咁喺唔睇諗咩
 ## YouTube description = a teaser post
 Its job is to make people want to watch, not to summarise. Raise the question the video answers;
 don't reveal the key points, scores, rankings or verdict. Structure:
-- 2–3 short paragraphs: the question / tension, why it matters to an HK marketer, what the viewer
-  will see (without the outcome).
+- Jansen's form (2026-12-08): 1–2 lines of the situation, a numbered list of the questions the video
+  answers, one teaser line (e.g. 「有 4 件事，你必須要知道的！」). Never the test design, method, comparisons or findings.
 - An engagement line if the video has one (e.g. score each test in the comments).
 - The Patreon paragraph, word for word:
 
   > 如果你希望支持我繼續提供有價值的內容，可以訂閱我的Patreon，每個月兩杯咖啡的價錢，就有每週主要的Digital Marketing Updates，以及每月三條社交媒體教學／分析影片 https://www.patreon.com/janstechblog
 
-- Chapters (from YouTube_Chapters.txt).
+- Chapters (from YouTube_Chapters.txt): one chapter per line, each line starting with its timestamp, inside a
+  ```text block in the .md so Markdown never merges them into one paragraph (Jansen 2026-12-08).
 - 追蹤更多內容: YouTube youtube.com/@JansenLu, Facebook/Instagram @janstechblog.
 - Image credits (e.g. "Elon Musk photo: Steve Jurvetson, CC BY 2.0").
 - 4–6 hashtags.

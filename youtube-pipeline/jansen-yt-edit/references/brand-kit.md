@@ -19,8 +19,8 @@ copy from there instead of redrawing.
 - File: `~/Documents/Cowork/01_Active Projects/Jansen YT Channel/YT Intro/hf-yt-intro/renders/Jansen_YT_Intro_15s_v2.mp4`
   (has its own music; copy to `assets/footage/intro.mp4`). Use the newest render in that folder;
   check with Jansen if there is a newer version than v2.
-- ⚠ The intro still shows placeholder stats (+312%, 12.4K, 2,431 mentions). Remind Jansen once per
-  video until he supplies the real numbers and the intro is re-rendered.
+- The stats on the intro's screens (+312%, 12.4K, 2,431 mentions) are illustrative mock screens, not placeholders
+  (Jansen 2026-12-08). Don't ask for real numbers or flag them.
 - Placement: after the hook, never at 0:00. Put it where the hook has landed and the viewer has
   decided to stay. GrokBot: after 「整個過程非常直接」 (~2:25). Claude Duet: before
   「第一件需要了解的事情是」. Propose a point, Jansen confirms.
