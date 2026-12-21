@@ -1,6 +1,6 @@
 ---
 name: zodiac-persona-posters
-description: Make a batch of 「用偏見畫星座X」 posters (星座小編, 星座媽媽, 星座老闆, any role) for Threads or IG, end to end. Picks the zodiac signs, proposes short punchy labels for each sign, waits for approval, writes the image prompts, sends them to the image tool the user chooses (Codex, Muse, Higgsfield or another connected tool), checks every Chinese character in the results, and writes the post caption. Use whenever Jansen asks for a 星座 batch, 「用偏見畫」 posters, a 星座小編 or 星座X post, a zodiac stereotype carousel, the next batch of a 星座 series, or wants to turn a trending 星座 post into his own version, even if he doesn't name the skill.
+description: Make a batch of 「用偏見畫星座X」 posters (星座小編, 星座媽媽, 星座老闆, any role) for Threads or IG, end to end. Picks the zodiac signs, proposes short punchy labels for each sign, waits for approval, writes the image prompts, sends them to the image tool the user chooses (Codex or Muse), checks every Chinese character in the results, and writes the post caption. Use whenever Jansen asks for a 星座 batch, 「用偏見畫」 posters, a 星座小編 or 星座X post, a zodiac stereotype carousel, the next batch of a 星座 series, or wants to turn a trending 星座 post into his own version, even if he doesn't name the skill.
 ---
 
 # Zodiac persona posters (用偏見畫星座X)
@@ -46,7 +46,7 @@ Present it as one block per sign and ask whether to approve, swap a sign or rewo
 ## Stage 3: Write prompts and generate
 
 1. Write one prompt per poster from `references/prompt-template.md`. Copy the approved labels character for character, including full-width punctuation (？＝「」（）). Write each prompt in full, because the image tool sees each prompt on its own.
-2. If Jansen has not named a tool, ask which one: Codex, Muse, Higgsfield, or another image tool connected in this session.
+2. If Jansen has not named a tool, ask which one: Codex or Muse. These are the only two supported tools.
 3. Read the matching section of `references/image-tools.md` and follow it. It covers cost checks, batching, and where the files land.
 4. While images render (often 2 to 3 minutes each), tell Jansen how far along it is when he asks, rather than going quiet.
 
