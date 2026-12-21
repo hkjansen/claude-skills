@@ -55,6 +55,14 @@ Thinking, research and safety tools.
 |---|---|
 | [`jans-think-tank`](./utilities/jans-think-tank/) | Gathers a panel of AI specialists to debate a hard decision, then gives a final recommendation. |
 
+## 🎉 Social Fun
+
+Trend-style fun posts and carousels for Threads and Instagram.
+
+| Skill | What it does |
+|---|---|
+| [`zodiac-persona-posters`](./socialfun/zodiac-persona-posters/) | Makes a batch of 「用偏見畫星座X」 posters (星座小編, 星座媽媽 and more): picks the signs, writes short labels, generates the images with Codex, Muse or Higgsfield, checks the Chinese text and writes the caption. |
+
 ---
 
 Built by [Jansen Lu](https://github.com/hkjansen), digital and social media marketing consultant in Hong Kong.
